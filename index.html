@@ -182,8 +182,13 @@
     var KEYS = ["whatsapp","phoneDisplay","address","hours","schedule","mapUrl","instagram"], ran = false, ver = "", busy = false;
     var POLL_MS = 6000;   // vérifie toutes les 6 s (requête très légère, mise en cache 3 s côté serveur)
 
+    // Photos du fichier menu-data.js : complètent les plats du menu en ligne qui n'ont pas encore de photo
+    var PICS = {};
+    MENU.forEach(function (c) { (c.items || []).forEach(function (it) { if (it.img) PICS[it.id] = it.img; }); });
+
     function apply(d) {
       if (d && d.menu && d.menu.length) {
+        d.menu.forEach(function (c) { (c.items || []).forEach(function (it) { if (!it.img && PICS[it.id]) it.img = PICS[it.id]; }); });
         MENU.splice.apply(MENU, [0, MENU.length].concat(d.menu));
         KEYS.forEach(function (k) { if (d.cfg && d.cfg[k] !== undefined) CONFIG[k] = d.cfg[k]; });
       }
