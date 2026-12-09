@@ -34,50 +34,50 @@ const MENU = [
   {
     id: "boxes", name: "Boxes", icon: "🍗", img: "images/boxes.jpg",
     items: [
-      { id: "box-crispy-classique", name: "Box Crispy Classique", price: 28 },
-      { id: "box-crispy-royal",     name: "Box Crispy Royal",     price: 30 },
-      { id: "box-golden-crispy",    name: "Box Golden Crispy",    price: 30 },
+      { id: "box-crispy-classique", name: "Box Crispy Classique", price: 28, img: "images/box-crispy-classique.jpg" },
+      { id: "box-crispy-royal",     name: "Box Crispy Royal",     price: 30, img: "images/box-crispy-royal.jpg" },
+      { id: "box-golden-crispy",    name: "Box Golden Crispy",    price: 30, img: "images/box-golden-crispy.jpg" },
       { id: "box-nuggets",          name: "Box Nuggets",          price: 25 }
     ]
   },
   {
     id: "burgers", name: "Burgers", icon: "🍔", img: "images/burgers.jpg",
     items: [
-      { id: "burger-classique", name: "Burger Classique", price: 18 },
-      { id: "burger-royal",     name: "Burger Royal",     price: 29 }
+      { id: "burger-classique", name: "Burger Classique", price: 18, img: "images/burger-classique.jpg" },
+      { id: "burger-royal",     name: "Burger Royal",     price: 29, img: "images/burger-royal.jpg" }
     ]
   },
   {
     id: "wraps", name: "Wraps", icon: "🌯", img: "images/wraps.jpg",
     items: [
-      { id: "wrap-poulet-avocat", name: "Wrap Poulet Avocat", price: 27 },
-      { id: "wrap-royal",         name: "Wrap Royal",         price: 27 },
-      { id: "wrap-classique",     name: "Wrap Classique",     price: 25 }
+      { id: "wrap-poulet-avocat", name: "Wrap Poulet Avocat", price: 27, img: "images/wrap-poulet-avocat.jpg" },
+      { id: "wrap-royal",         name: "Wrap Royal",         price: 27, img: "images/wrap-royal.jpg" },
+      { id: "wrap-classique",     name: "Wrap Classique",     price: 25, img: "images/wrap-classique.jpg" }
     ]
   },
   {
     id: "tacos", name: "Tacos", icon: "🌮", img: "images/tacos.jpg",
     items: [
-      { id: "tacos-classique",   name: "Tacos Classique",   price: 25 },
-      { id: "tacos-royal",       name: "Tacos Royal",       price: 30 },
-      { id: "tacos-mixte",       name: "Tacos Mixte",       price: 30 },
-      { id: "tacos-cordon-bleu", name: "Tacos Cordon Bleu", price: 30 },
-      { id: "tacos-nuggets",     name: "Tacos Nuggets",     price: 24 }
+      { id: "tacos-classique",   name: "Tacos Classique",   price: 25, img: "images/tacos-classique.jpg" },
+      { id: "tacos-royal",       name: "Tacos Royal",       price: 30, img: "images/tacos-royal.jpg" },
+      { id: "tacos-mixte",       name: "Tacos Mixte",       price: 30, img: "images/tacos-mixte.jpg" },
+      { id: "tacos-cordon-bleu", name: "Tacos Cordon Bleu", price: 30, img: "images/tacos-cordon-bleu.jpg" },
+      { id: "tacos-nuggets",     name: "Tacos Nuggets",     price: 24, img: "images/tacos-nuggets.jpg" }
     ]
   },
   {
     id: "sandwiches", name: "Sandwiches", icon: "🥪", img: "images/sandwiches.jpg",
     items: [
-      { id: "sandwich-crispy",      name: "Sandwich Crispy",      price: 18 },
-      { id: "sandwich-royal",       name: "Sandwich Royal",       price: 23 },
-      { id: "sandwich-cordon-bleu", name: "Sandwich Cordon Bleu", price: 20 },
-      { id: "sandwich-nuggets",     name: "Sandwich Nuggets",     price: 20 }
+      { id: "sandwich-crispy",      name: "Sandwich Crispy",      price: 18, img: "images/sandwich-crispy.jpg" },
+      { id: "sandwich-royal",       name: "Sandwich Royal",       price: 23, img: "images/sandwich-royal.jpg" },
+      { id: "sandwich-cordon-bleu", name: "Sandwich Cordon Bleu", price: 20, img: "images/sandwich-cordon-bleu.jpg" },
+      { id: "sandwich-nuggets",     name: "Sandwich Nuggets",     price: 20, img: "images/sandwich-nuggets.jpg" }
     ]
   },
   {
     id: "extras", name: "Extras", icon: "🍟", img: "images/extras.jpg",
     items: [
-      { id: "frites-golden-crispy", name: "Frites Golden Crispy", price: 10 }
+      { id: "frites-golden-crispy", name: "Frites Golden Crispy", price: 10, img: "images/frites-golden-crispy.jpg" }
     ]
   }
 ];
