@@ -94,6 +94,16 @@ window.gcStart = function () {
     var bg = $("#heroBg"); if (!bg) return;
     var pics = MENU.filter(function (c) { return c.img; }).map(function (c) { return c.img; });
     bg.innerHTML = "";
+    if (CONFIG.heroVideo && !bg.__noVid) {
+      var v = document.createElement("video");
+      v.className = "hv"; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      if (CONFIG.heroPoster) v.poster = CONFIG.heroPoster;
+      v.addEventListener("error", function () { bg.__noVid = true; buildHeroBg(); });
+      v.addEventListener("loadeddata", function () { v.classList.add("on"); var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      v.src = CONFIG.heroVideo;
+      bg.appendChild(v);
+    }
     if (!pics.length) return;
     FLOATS.forEach(function (f, i) {
       var im = document.createElement("img");

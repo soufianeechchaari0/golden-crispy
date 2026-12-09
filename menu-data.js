@@ -18,6 +18,9 @@ const CONFIG = {
   mapUrl: "",                          // lien Google Maps (optionnel)
   instagram: "golden_crispy",
   currency: "DH",
+  // Vidéo UGC en fond de l'accueil (optionnel) : déposez le fichier dans videos/ (mp4, ~5-8 Mo max). Absente = photos flottantes.
+  heroVideo: "videos/ugc.mp4",
+  heroPoster: "",
   // Chiffres du bandeau d'accueil. "to": un nombre, ou "plats" / "categories" (calculé automatiquement)
   stats: [
     { to: 100, suffix: "%", label: "Croustillant" },
@@ -37,7 +40,7 @@ const MENU = [
       { id: "box-crispy-classique", name: "Box Crispy Classique", price: 28, img: "images/box-crispy-classique.jpg" },
       { id: "box-crispy-royal",     name: "Box Crispy Royal",     price: 30, img: "images/box-crispy-royal.jpg" },
       { id: "box-golden-crispy",    name: "Box Golden Crispy",    price: 30, img: "images/box-golden-crispy.jpg" },
-      { id: "box-nuggets",          name: "Box Nuggets",          price: 25 }
+      { id: "box-nuggets",          name: "Box Nuggets",          price: 25, img: "images/box-nuggets.jpg" }
     ]
   },
   {

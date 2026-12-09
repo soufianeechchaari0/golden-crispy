@@ -314,3 +314,9 @@ a.dev-card[href]:hover .dev-cta { background: none; color: #fff; }
 .open-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e4572e; }
 .open-badge.on::before { background: #3ddc84; box-shadow: 0 0 0 4px rgba(61, 220, 132, .22); }
 .c-card .open-badge { margin: 10px 0 0; }
+
+/* Vidéo UGC en fond de l'accueil (visible seulement quand elle est chargée) */
+.hero-bg .hv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.hero-bg .hv.on { opacity: .55; }
+.hero-bg .hv.on ~ .fd { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-bg .hv { display: none; } .hero-bg .hv.on ~ .fd { display: block; } }
