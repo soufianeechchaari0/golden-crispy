@@ -1,0 +1,16 @@
+{
+  "name": "Golden Crispy | Menu Officiel",
+  "short_name": "Golden Crispy",
+  "description": "Menu officiel Golden Crispy : poulet croustillant, boxes, burgers, wraps et tacos.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14100c",
+  "theme_color": "#14100c",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

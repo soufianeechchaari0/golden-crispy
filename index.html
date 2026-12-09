@@ -11,6 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/logo.png">
   <link rel="icon" href="images/logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Golden Crispy">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@1,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -223,6 +229,41 @@
     try {
       getJson("/api/menu", 2500).then(function (d) { apply(d); go(); });
     } catch (e) { go(); }
+  })();
+  </script>
+  <div class="inst" id="inst" hidden role="dialog" aria-label="Installer l'application">
+    <img src="images/icon-192.png" alt="" width="44" height="44">
+    <div class="inst-t"><b>Installer Golden Crispy</b><span id="instMsg">Ajoutez le menu sur votre écran d'accueil.</span></div>
+    <button type="button" class="inst-ok" id="instOk">Installer</button>
+    <button type="button" class="inst-x" id="instX" aria-label="Fermer">×</button>
+  </div>
+  <script>
+  // Installation du menu comme application (écran d'accueil)
+  (function () {
+    if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    var box = document.getElementById("inst"), ok = document.getElementById("instOk"), x = document.getElementById("instX"), msg = document.getElementById("instMsg"), ev = null;
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || ios;
+    if (standalone || !mobile) return;
+    function show() {
+      var t = +get("gc_inst_x") || 0;
+      if (t && Date.now() - t < 7 * 864e5) return;   // refusé : on ne redemande pas avant 7 jours
+      box.hidden = false;
+    }
+    function hide() { box.hidden = true; set("gc_inst_x", String(Date.now())); }
+    x.addEventListener("click", hide);
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; setTimeout(show, 4000); });
+    window.addEventListener("appinstalled", function () { box.hidden = true; set("gc_inst_x", String(Date.now() + 3650 * 864e5)); });
+    ok.addEventListener("click", function () {
+      if (ev) { ev.prompt(); ev.userChoice.then(function () { ev = null; box.hidden = true; }); }
+      else if (ios) { msg.innerHTML = "Appuyez sur <b>Partager</b> (carré avec flèche) puis <b>Sur l'écran d'accueil</b>."; ok.hidden = true; }
+      else { msg.innerHTML = "Ouvrez le menu du navigateur (⋮) puis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>."; ok.hidden = true; }
+    });
+    if (ios) setTimeout(show, 4000);                  // iOS : pas d'installation automatique, on montre le guide
+    else setTimeout(function () { if (!ev) show(); }, 8000);   // autres navigateurs : guide manuel si l'installation directe n'est pas proposée
   })();
   </script>
 </body>
